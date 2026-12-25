@@ -15,6 +15,10 @@
   <img src="https://img.shields.io/badge/Claude_Code-aa8142?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
 </p>
 
+<p align="center">
+  <a href="#install">Install with one line</a>
+</p>
+
 ---
 
 ## The problem
@@ -41,18 +45,54 @@ These target Debian and Ubuntu-family systems. Package operations use `apt`; ser
 
 ## Install
 
-### The whole bundle
+### One line, as a Claude Code plugin
 
-Copy the five skill directories into your personal skills folder so all five workflows are available in any session.
+This repository is a plugin marketplace with one plugin, `linux-sysadmin-skills`, which holds the five skills. One command adds the marketplace and installs the plugin:
+
+```bash
+claude plugin install linux-sysadmin-skills --marketplace HermeticOrmus/linux-sysadmin-skills
+```
+
+Checked on Claude Code 2.1.358. `claude plugin validate` says the one-step form needs 2.1.275 or later. The same install in two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/linux-sysadmin-skills
+claude plugin install linux-sysadmin-skills@linux-sysadmin-skills
+```
+
+To see what was installed:
+
+```bash
+claude plugin details linux-sysadmin-skills
+```
+
+It lists `Skills (5)`. Installed this way, each skill carries the plugin name as a prefix, for example `linux-sysadmin-skills:sysadmin-security`.
+
+### One line, with the skills CLI
+
+The [`skills`](https://skills.sh/docs) CLI reads the same `skills/` directory. List the five skills without installing anything:
+
+```bash
+npx skills add HermeticOrmus/linux-sysadmin-skills --list
+```
+
+Copy all five into `~/.claude/skills/` for Claude Code:
+
+```bash
+npx skills add HermeticOrmus/linux-sysadmin-skills -g -y -a claude-code
+```
+
+### Manual copy
+
+The fallback when you want neither of the above. Copy the five skill directories into your personal skills folder so all five workflows are available in any session.
 
 ```bash
 git clone https://github.com/HermeticOrmus/linux-sysadmin-skills.git
+mkdir -p ~/.claude/skills
 cp -r linux-sysadmin-skills/skills/sysadmin-* ~/.claude/skills/
 ```
 
-### Individual skills
-
-Copy only the workflows you want.
+Or copy only the workflows you want.
 
 ```bash
 cp -r linux-sysadmin-skills/skills/sysadmin-security ~/.claude/skills/

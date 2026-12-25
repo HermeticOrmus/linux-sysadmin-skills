@@ -1,0 +1,15 @@
+{
+  "name": "linux-sysadmin-skills",
+  "description": "Linux system administration workflows for Claude Code",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "linux-sysadmin-skills",
+      "source": "./",
+      "description": "Five Linux system administration workflows as skills: security, performance, diagnose, monitor, maintain"
+    }
+  ]
+}

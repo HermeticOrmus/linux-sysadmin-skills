@@ -1,0 +1,12 @@
+{
+  "name": "linux-sysadmin-skills",
+  "description": "Five Linux system administration workflows as skills: security, performance, diagnose, monitor, maintain",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/linux-sysadmin-skills",
+  "repository": "https://github.com/HermeticOrmus/linux-sysadmin-skills",
+  "license": "MIT",
+  "keywords": ["linux", "sysadmin", "security", "performance", "diagnostics", "monitoring", "maintenance"]
+}
